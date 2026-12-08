@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TheKing - Order Tool</title>
+    <title>The King - Order Tool</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,30 +54,40 @@
     </style>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-2xs">
+        <div class="max-w-[2400px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-2xs">TK</span>
+                <div>
+                    <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">The King (Order Tool)</h1>
+                    <p class="text-[11px] text-slate-500">បញ្ជីទំនិញ និងគ្រប់គ្រងស្តុក</p>
+                </div>
+            </div>
+
             <div class="flex items-center gap-2 flex-wrap">
                 <!-- Admin Stock Toggle Button -->
                 <button type="button" id="adminToggleBtn" onclick="handleAdminToggleClick()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 rounded-xl border border-amber-300 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                     </svg>
-                    <span id="adminToggleLabel">Admin ស្តុក</span>
+                    <span id="adminToggleLabel">Admin ចូលគ្រប់គ្រង</span>
                 </button>
 
                 <!-- Dedicated Stock In/Out & History Modal Button (Visible in Admin Mode) -->
-                <button type="button" id="openStockManagerBtn" onclick="openStockModal()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition">
+                <button type="button" id="openStockManagerBtn" onclick="openStockModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                     </svg>
                     <span>គ្រប់គ្រង Stock In/Out</span>
                 </button>
 
-                <button type="button" onclick="openBulkModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl border border-emerald-200 transition">
+                <button type="button" id="adminBulkBtn" onclick="openBulkModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl border border-emerald-200 transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     <span>Paste ពី Excel</span>
                 </button>
-                <button type="button" onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition">
+                <button type="button" id="adminAddProductBtn" onclick="openAddModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
                     </svg>
@@ -97,7 +107,7 @@
             <div class="max-w-[2400px] mx-auto flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 font-medium">
                     <span class="px-2 py-0.5 bg-white/20 rounded font-bold">ADMIN MODE</span>
-                    <span>អ្នកអាចចុចប៊ូតុង <b>± Stock In / Out</b> លើកាតទំនិញនីមួយៗ ឬចុច <b>គ្រប់គ្រង Stock In/Out</b> ដើម្បីបញ្ចូល/ដកស្តុក និងមើលប្រវត្តិ។</span>
+                    <span>សិទ្ធិគ្រប់គ្រងពេញលេញត្រូវបានបើក៖ អ្នកអាច <b>បន្ថែម / កែប្រែ / លុបទំនិញ</b>, <b>Paste ពី Excel</b>, និង <b>គ្រប់គ្រង Stock In / Out</b>។</span>
                 </div>
                 <button type="button" onclick="exitAdminMode()" class="underline font-semibold hover:text-amber-100">ចាកចេញពី Admin</button>
             </div>
@@ -189,14 +199,33 @@
             </button>
         </div>
 
-        <!-- Bottom Reset Default Data Link -->
+        <!-- Bottom Reset Default Data Link (Admin Only) -->
         <footer class="pt-3 pb-4 text-center text-xs text-slate-400 flex flex-wrap items-center justify-center gap-2">
-            <span>ទិន្នន័យត្រូវបានរក្សាទុកក្នុង Browser ដោយស្វ័យប្រវត្តិ។</span>
-            <button type="button" onclick="openResetConfirmModal()" class="text-slate-600 underline hover:text-red-600 font-medium transition">
+            <span>ប្រព័ន្ធកម្មង់ឥវ៉ាន់ — អ្នកកម្មង់អាចជ្រើសរើសចំនួន និងផ្ញើបញ្ជីកម្មង់បាន។</span>
+            <button type="button" id="adminResetBtn" onclick="openResetConfirmModal()" class="admin-only-control hidden text-slate-600 underline hover:text-red-600 font-medium transition">
                 ស្តារបញ្ជីទំនិញគំរូដើមឡើងវិញ
             </button>
         </footer>
     </main>
+
+    <!-- Bottom Centered Creator Credit & Social Links -->
+    <div class="max-w-[2400px] mx-auto px-3 sm:px-5 pt-2 pb-6 flex flex-col items-center justify-center text-center gap-2 text-xs text-slate-500">
+        <p class="font-semibold text-slate-600">Make by RATH SINA</p>
+        <div class="flex items-center justify-center gap-3">
+            <a href="https://t.me/naking22" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram"
+                class="w-9 h-9 rounded-full bg-sky-500 hover:bg-sky-600 text-white flex items-center justify-center shadow-xs transition">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/>
+                </svg>
+            </a>
+            <a href="https://www.facebook.com/share/1APpMDuEqA/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook"
+                class="w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-xs transition">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                </svg>
+            </a>
+        </div>
+    </div>
 
     <!-- Sticky Bottom Summary Bar -->
     <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] z-30">
@@ -416,7 +445,7 @@
                 <a id="openTelegramLink" href="#" target="_blank" rel="noopener noreferrer" onclick="updateTelegramShareUrl()" class="flex-1 min-w-[100px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-semibold rounded-xl transition">
                     <span>បើក Telegram</span>
                 </a>
-                <button type="button" onclick="confirmOrderAndDeductStock()" class="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs transition">
+                <button type="button" onclick="confirmOrderAndDeductStock()" class="admin-only-control hidden flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs transition">
                     <span>បញ្ជាក់ & កាត់ស្តុក</span>
                 </button>
                 <button type="button" onclick="copySummaryToClipboard()" class="w-full sm:w-auto sm:flex-[1.3] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition">
@@ -436,7 +465,7 @@
                     </svg>
                 </div>
                 <h3 class="text-base font-bold text-slate-900">ចូលប្រើ Admin ស្តុក</h3>
-                <p class="text-xs text-slate-500">បញ្ចូលលេខកូដ PIN ដើម្បីបើកមុខងារ Stock In/Out<br>(លេខកូដលំនាំដើម៖ <span class="font-mono font-bold text-slate-800">1234</span>)</p>
+                <p class="text-xs text-slate-500">បញ្ចូលលេខកូដ PIN ដើម្បីបើកមុខងារគ្រប់គ្រង និងស្តុក</p>
             </div>
             <form onsubmit="submitAdminPin(event)" class="space-y-3">
                 <input type="password" id="adminPinInput" maxlength="10" placeholder="••••" autofocus
@@ -524,6 +553,9 @@
                     <div class="flex items-center justify-between">
                         <h4 class="text-xs font-bold text-slate-800">ប្រវត្តិ Stock In / Stock Out (ថ្មីៗបំផុត)</h4>
                         <div class="flex items-center gap-2">
+                            <button type="button" onclick="openChangePinModal()" class="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-semibold rounded-lg transition">
+                                ប្តូរលេខកូដ PIN
+                            </button>
                             <button type="button" onclick="exportStockLogsCsv()" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold rounded-lg transition">
                                 ទាញយកប្រវត្តិ (CSV)
                             </button>
@@ -552,6 +584,37 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL 8: Change Admin PIN Modal -->
+    <div id="changePinModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl space-y-4">
+            <div class="text-center space-y-1">
+                <h3 class="text-base font-bold text-slate-900">ប្តូរលេខកូដ PIN របស់ Admin</h3>
+                <p class="text-xs text-slate-500">បញ្ចូល PIN ចាស់ និង PIN ថ្មី (យ៉ាងតិច ៤ ខ្ទង់)</p>
+            </div>
+            <form onsubmit="submitChangeAdminPin(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">លេខកូដ PIN បច្ចុប្បន្ន</label>
+                    <input type="password" id="currentPinInput" required placeholder="••••"
+                        class="w-full px-3 py-2 text-center tracking-widest font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">លេខកូដ PIN ថ្មី</label>
+                    <input type="password" id="newPinInput" minlength="4" maxlength="12" required placeholder="យ៉ាងតិច ៤ ខ្ទង់"
+                        class="w-full px-3 py-2 text-center tracking-widest font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">បញ្ជាក់លេខកូដ PIN ថ្មីម្តងទៀត</label>
+                    <input type="password" id="confirmNewPinInput" minlength="4" maxlength="12" required placeholder="វាយម្តងទៀត"
+                        class="w-full px-3 py-2 text-center tracking-widest font-mono border border-slate-300 rounded-xl focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeChangePinModal()" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl">បោះបង់</button>
+                    <button type="submit" class="flex-1 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl">រក្សាទុក PIN</button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -678,11 +741,13 @@
         const STORAGE_KEY_CART = 'khmer_order_cart_v6';
         const STORAGE_KEY_CUSTOMER = 'khmer_order_customer_v6';
         const STORAGE_KEY_STOCK_LOGS = 'khmer_order_stock_logs_v6';
-        const ADMIN_PIN_CODE = '1234';
+        const STORAGE_KEY_ADMIN_PIN = 'khmer_order_admin_pin_v6';
+        const DEFAULT_ADMIN_PIN_CODE = '1234';
 
         let products = [];
         let cart = {};
         let stockLogs = [];
+        let adminPinCode = DEFAULT_ADMIN_PIN_CODE;
         var isAdminMode = false;
         let pendingUploadedImage = null;
         let pendingDeleteId = null;
@@ -696,6 +761,9 @@
 
         function loadAppState() {
             try {
+                const savedPin = localStorage.getItem(STORAGE_KEY_ADMIN_PIN);
+                adminPinCode = (savedPin && savedPin.trim().length >= 4) ? savedPin.trim() : DEFAULT_ADMIN_PIN_CODE;
+
                 const rawProducts = localStorage.getItem(STORAGE_KEY_PRODUCTS);
                 if (rawProducts) {
                     const parsed = JSON.parse(rawProducts);
@@ -886,7 +954,6 @@
                 const stock = Number(item.stock) || 0;
                 const fallbackSvg = makeSvgPlaceholder(item.sku, '#e2e8f0', '#475569');
 
-                // Stock badge styling
                 let stockBadgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
                 let stockText = `ស្តុក: ${stock}`;
                 if (stock === 0) {
@@ -907,26 +974,27 @@
                         <div class="relative aspect-square bg-slate-100 overflow-hidden">
                             <img src="${item.image}" alt="${escapeHtml(item.name)}"
                                 onerror="this.onerror=null;this.src='${fallbackSvg}';"
-                                class="w-full h-full object-cover object-center ${stock === 0 ? 'opacity-65' : ''}">
-
-                            <span class="absolute top-1 left-1 px-1 py-0.5 bg-slate-900/80 text-white text-[8px] font-mono font-semibold rounded max-w-[48%] truncate">
+                                class="w-full h-full object-cover">
+                            <span class="absolute top-1 left-1 px-1 py-0.5 bg-slate-900/80 text-white text-[8px] font-mono font-semibold rounded max-w-[75%] truncate">
                                 ${escapeHtml(item.sku)}
                             </span>
 
-                            <div class="absolute top-1 right-1 flex items-center gap-0.5">
-                                <button type="button" onclick="openEditModal('${item.id}')" title="កែប្រែ"
-                                    class="p-1 bg-white/95 hover:bg-blue-600 text-slate-700 hover:text-white rounded shadow-2xs border border-slate-200/80 transition">
-                                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                                    </svg>
-                                </button>
-                                <button type="button" onclick="openDeleteModal('${item.id}')" title="លុប"
-                                    class="p-1 bg-white/95 hover:bg-red-600 text-slate-600 hover:text-white rounded shadow-2xs border border-slate-200/80 transition">
-                                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                    </svg>
-                                </button>
-                            </div>
+                            ${isAdminMode ? `
+                                <div class="absolute top-1 right-1 flex items-center gap-0.5">
+                                    <button type="button" onclick="openEditModal('${item.id}')" title="កែប្រែ"
+                                        class="p-1 bg-white/95 hover:bg-blue-600 text-slate-700 hover:text-white rounded shadow-2xs border border-slate-200/80 transition">
+                                        <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" onclick="openDeleteModal('${item.id}')" title="លុប"
+                                        class="p-1 bg-white/95 hover:bg-red-600 text-slate-600 hover:text-white rounded shadow-2xs border border-slate-200/80 transition">
+                                        <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            ` : ''}
 
                             ${isSelected ? `
                                 <span class="absolute bottom-1 left-1 px-1 py-0.5 bg-blue-600 text-white text-[8px] font-bold rounded shadow-2xs truncate max-w-[90%]">
@@ -980,58 +1048,35 @@
         }
 
         // ==========================================
-        // 6. QUANTITY & CART CONTROLS (WITH STOCK CHECK)
+        // 6. QUANTITY & BOTTOM SUMMARY BAR LOGIC
         // ==========================================
-        function changeQuantity(id, delta) {
-            const item = products.find(p => p.id === id);
-            const current = cart[id] || 0;
-            let next = Math.max(0, current + delta);
-
-            if (item && delta > 0 && next > (Number(item.stock) || 0)) {
-                showToast(`ចំនួនលើសស្តុកមានស្រាប់ (${item.stock} ${item.unit})`);
-            }
-
+        function changeQuantity(productId, delta) {
+            const current = Number(cart[productId]) || 0;
+            const next = Math.max(0, current + delta);
             if (next === 0) {
-                delete cart[id];
+                delete cart[productId];
             } else {
-                cart[id] = next;
+                cart[productId] = next;
             }
             saveCart();
             renderProducts();
             updateSummaryBar();
         }
 
-        function setExactQuantity(id, val) {
-            const item = products.find(p => p.id === id);
-            const num = parseInt(val, 10);
-            if (isNaN(num) || num <= 0) {
-                delete cart[id];
+        function setExactQuantity(productId, rawValue) {
+            const parsed = parseInt(rawValue, 10);
+            const next = isNaN(parsed) || parsed <= 0 ? 0 : parsed;
+            if (next === 0) {
+                delete cart[productId];
             } else {
-                if (item && num > (Number(item.stock) || 0)) {
-                    showToast(`ចំនួនកម្មង់ (${num}) លើសស្តុកមានស្រាប់ (${item.stock} ${item.unit})`);
-                }
-                cart[id] = num;
+                cart[productId] = next;
             }
             saveCart();
             renderProducts();
             updateSummaryBar();
-        }
-
-        function updateSummaryBar() {
-            const entries = Object.entries(cart).filter(([_, q]) => q > 0);
-            const skuCount = entries.length;
-            const totalQty = entries.reduce((acc, [_, q]) => acc + q, 0);
-
-            document.getElementById('badgeSkuCount').textContent = skuCount;
-            document.getElementById('totalSkuText').textContent = skuCount;
-            document.getElementById('totalQtyText').textContent = totalQty;
         }
 
         function clearAllQuantities() {
-            if (Object.keys(cart).length === 0) {
-                showToast('មិនមានចំនួនកម្មង់ត្រូវសម្អាតទេ');
-                return;
-            }
             cart = {};
             saveCart();
             renderProducts();
@@ -1039,10 +1084,40 @@
             showToast('បានសម្អាតចំនួនកម្មង់ទាំងអស់រួចរាល់');
         }
 
+        function updateSummaryBar() {
+            let totalSku = 0;
+            let totalQty = 0;
+
+            products.forEach(item => {
+                const qty = Number(cart[item.id]) || 0;
+                if (qty > 0) {
+                    totalSku += 1;
+                    totalQty += qty;
+                }
+            });
+
+            const badge = document.getElementById('badgeSkuCount');
+            const skuText = document.getElementById('totalSkuText');
+            const qtyText = document.getElementById('totalQtyText');
+
+            if (badge) badge.textContent = String(totalSku);
+            if (skuText) skuText.textContent = String(totalSku);
+            if (qtyText) qtyText.textContent = String(totalQty);
+        }
+
         // ==========================================
-        // 7. ADD / EDIT / DELETE / RESET MODALS
+        // 7. ADD / EDIT / DELETE / RESET MODALS (ADMIN GUARDED)
         // ==========================================
+        function requireAdminAccess(actionLabel) {
+            if (!isAdminMode) {
+                showToast(`សិទ្ធិ ${actionLabel || 'គ្រប់គ្រង'} សម្រាប់តែ Admin ប៉ុណ្ណោះ (ចុច "Admin ចូលគ្រប់គ្រង" ដើម្បីបញ្ចូល PIN)`);
+                return false;
+            }
+            return true;
+        }
+
         function openAddModal() {
+            if (!requireAdminAccess('បន្ថែមទំនិញ')) return;
             pendingUploadedImage = null;
             document.getElementById('productForm').reset();
             document.getElementById('editProductId').value = '';
@@ -1058,6 +1133,7 @@
         }
 
         function openEditModal(id) {
+            if (!requireAdminAccess('កែប្រែទំនិញ')) return;
             const item = products.find(p => p.id === id);
             if (!item) return;
 
@@ -1123,6 +1199,7 @@
 
         function saveProductForm(event) {
             event.preventDefault();
+            if (!requireAdminAccess('រក្សាទុកការកែប្រែ')) return;
             const editId = document.getElementById('editProductId').value.trim();
             const sku = document.getElementById('fieldSku').value.trim();
             const unit = document.getElementById('fieldUnit').value.trim() || 'ដុំ';
@@ -1169,6 +1246,7 @@
         }
 
         function openDeleteModal(id) {
+            if (!requireAdminAccess('លុបទំនិញ')) return;
             const item = products.find(p => p.id === id);
             if (!item) return;
             pendingDeleteId = id;
@@ -1186,6 +1264,7 @@
         }
 
         function confirmDeleteProduct() {
+            if (!requireAdminAccess('លុបទំនិញ')) return;
             if (!pendingDeleteId) return;
             products = products.filter(p => p.id !== pendingDeleteId);
             delete cart[pendingDeleteId];
@@ -1199,6 +1278,7 @@
         }
 
         function openResetConfirmModal() {
+            if (!requireAdminAccess('ស្តារបញ្ជីដើម')) return;
             const modal = document.getElementById('resetModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1211,6 +1291,7 @@
         }
 
         function confirmResetDefault() {
+            if (!requireAdminAccess('ស្តារបញ្ជីដើម')) return;
             products = [...defaultProducts];
             cart = {};
             saveProducts();
@@ -1223,9 +1304,10 @@
         }
 
         // ==========================================
-        // 8. BULK PASTE FROM EXCEL MODAL
+        // 8. BULK PASTE FROM EXCEL MODAL (ADMIN GUARDED)
         // ==========================================
         function openBulkModal() {
+            if (!requireAdminAccess('បញ្ចូលទិន្នន័យពី Excel')) return;
             document.getElementById('bulkPasteTextarea').value = '';
             const modal = document.getElementById('bulkModal');
             modal.classList.remove('hidden');
@@ -1239,6 +1321,7 @@
         }
 
         function processBulkPaste() {
+            if (!requireAdminAccess('បញ្ចូលទិន្នន័យពី Excel')) return;
             const raw = document.getElementById('bulkPasteTextarea').value.trim();
             if (!raw) {
                 showToast('សូម Paste ទិន្នន័យចូលក្នុងប្រអប់ជាមុនសិន');
@@ -1454,12 +1537,16 @@
             if (isAdminMode) {
                 exitAdminMode();
             } else {
-                document.getElementById('adminPinInput').value = '';
-                const modal = document.getElementById('adminPinModal');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                setTimeout(() => document.getElementById('adminPinInput').focus(), 50);
+                openAdminPinModal();
             }
+        }
+
+        function openAdminPinModal() {
+            document.getElementById('adminPinInput').value = '';
+            const modal = document.getElementById('adminPinModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('adminPinInput').focus(), 50);
         }
 
         function closeAdminPinModal() {
@@ -1470,59 +1557,109 @@
 
         function submitAdminPin(event) {
             event.preventDefault();
-            const entered = document.getElementById('adminPinInput').value.trim();
-            if (entered === ADMIN_PIN_CODE) {
+            const pin = document.getElementById('adminPinInput').value.trim();
+            if (pin === adminPinCode) {
                 isAdminMode = true;
                 closeAdminPinModal();
-                applyAdminUiState();
-                showToast('បានបើក Admin Mode សម្រាប់គ្រប់គ្រង Stock In / Out');
+                applyAdminModeUI();
+                renderProducts();
+                showToast('បានចូលប្រើ Admin ស្តុក (PIN ត្រឹមត្រូវ)');
             } else {
-                showToast('លេខកូដ PIN មិនត្រឹមត្រូវទេ (សាកល្បង 1234)');
+                showToast('លេខកូដ PIN មិនត្រឹមត្រូវទេ!');
             }
         }
 
         function exitAdminMode() {
             isAdminMode = false;
-            applyAdminUiState();
+            applyAdminModeUI();
+            renderProducts();
             showToast('បានចាកចេញពី Admin Mode');
         }
 
-        function applyAdminUiState() {
-            const toggleBtn = document.getElementById('adminToggleBtn');
-            const toggleLabel = document.getElementById('adminToggleLabel');
-            const managerBtn = document.getElementById('openStockManagerBtn');
+        function applyAdminModeUI() {
+            const label = document.getElementById('adminToggleLabel');
+            const btn = document.getElementById('adminToggleBtn');
             const banner = document.getElementById('adminModeBanner');
+            const adminControls = document.querySelectorAll('.admin-only-control');
 
             if (isAdminMode) {
-                toggleBtn.classList.remove('bg-amber-50', 'text-amber-800', 'border-amber-300');
-                toggleBtn.classList.add('bg-amber-600', 'text-white', 'border-amber-600');
-                toggleLabel.textContent = 'Admin សកម្ម';
-                managerBtn.classList.remove('hidden');
-                banner.classList.remove('hidden');
+                label.textContent = 'Admin (បើក)';
+                btn.classList.remove('bg-amber-50', 'text-amber-800', 'border-amber-300');
+                btn.classList.add('bg-amber-600', 'text-white', 'border-amber-600');
+                if (banner) banner.classList.remove('hidden');
+                adminControls.forEach(el => el.classList.remove('hidden'));
             } else {
-                toggleBtn.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-300');
-                toggleBtn.classList.remove('bg-amber-600', 'text-white', 'border-amber-600');
-                toggleLabel.textContent = 'Admin ស្តុក';
-                managerBtn.classList.add('hidden');
-                banner.classList.add('hidden');
+                label.textContent = 'Admin ចូលគ្រប់គ្រង';
+                btn.classList.remove('bg-amber-600', 'text-white', 'border-amber-600');
+                btn.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-300');
+                if (banner) banner.classList.add('hidden');
+                adminControls.forEach(el => el.classList.add('hidden'));
             }
-            renderProducts();
         }
 
-        function openStockModal() {
-            populateStockProductSelect();
+        function openChangePinModal() {
+            if (!requireAdminAccess('ប្តូរលេខកូដ PIN')) return;
+            document.getElementById('currentPinInput').value = '';
+            document.getElementById('newPinInput').value = '';
+            document.getElementById('confirmNewPinInput').value = '';
+            const modal = document.getElementById('changePinModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('currentPinInput').focus(), 50);
+        }
+
+        function closeChangePinModal() {
+            const modal = document.getElementById('changePinModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitChangeAdminPin(event) {
+            event.preventDefault();
+            if (!requireAdminAccess('ប្តូរលេខកូដ PIN')) return;
+            const currentPin = document.getElementById('currentPinInput').value.trim();
+            const newPin = document.getElementById('newPinInput').value.trim();
+            const confirmPin = document.getElementById('confirmNewPinInput').value.trim();
+
+            if (currentPin !== adminPinCode) {
+                showToast('លេខកូដ PIN បច្ចុប្បន្នមិនត្រឹមត្រូវទេ!');
+                return;
+            }
+            if (newPin.length < 4) {
+                showToast('លេខកូដ PIN ថ្មីត្រូវមានយ៉ាងតិច ៤ ខ្ទង់');
+                return;
+            }
+            if (newPin !== confirmPin) {
+                showToast('ការបញ្ជាក់លេខកូដ PIN ថ្មីមិនដូចគ្នាទេ!');
+                return;
+            }
+
+            adminPinCode = newPin;
+            try {
+                localStorage.setItem(STORAGE_KEY_ADMIN_PIN, adminPinCode);
+            } catch (e) {}
+
+            closeChangePinModal();
+            showToast('បានប្តូរលេខកូដ PIN របស់ Admin រួចរាល់!');
+        }
+
+        function openStockModal(preselectProductId) {
+            if (!requireAdminAccess('គ្រប់គ្រងស្តុក')) return;
+            populateStockProductSelect(preselectProductId);
             updateStockTxStyle();
+            updateSelectedProductStockInfo();
             renderStockHistoryTable();
+            document.getElementById('stockTxQty').value = '';
+            document.getElementById('stockTxNote').value = '';
+
             const modal = document.getElementById('stockModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
         function openStockModalForProduct(productId) {
-            openStockModal();
-            const select = document.getElementById('stockProductSelect');
-            select.value = productId;
-            updateSelectedProductStockInfo();
+            if (!requireAdminAccess('គ្រប់គ្រងស្តុក')) return;
+            openStockModal(productId);
         }
 
         function closeStockModal() {
@@ -1531,22 +1668,14 @@
             modal.classList.remove('flex');
         }
 
-        function populateStockProductSelect() {
+        function populateStockProductSelect(selectedId) {
             const select = document.getElementById('stockProductSelect');
             select.innerHTML = products.map(p =>
-                `<option value="${p.id}">[${escapeHtml(p.sku)}] ${escapeHtml(p.name)} (ស្តុក: ${Number(p.stock) || 0} ${escapeHtml(p.unit)})</option>`
+                `<option value="${p.id}">[${escapeHtml(p.sku)}] ${escapeHtml(p.name)} — ស្តុក: ${Number(p.stock) || 0} ${escapeHtml(p.unit)}</option>`
             ).join('');
-            updateSelectedProductStockInfo();
-        }
 
-        function updateSelectedProductStockInfo() {
-            const id = document.getElementById('stockProductSelect').value;
-            const item = products.find(p => p.id === id);
-            const label = document.getElementById('stockModalCurrentBalance');
-            if (item) {
-                label.textContent = `ស្តុកបច្ចុប្បន្ន៖ ${Number(item.stock) || 0} ${item.unit}`;
-            } else {
-                label.textContent = 'ស្តុកបច្ចុប្បន្ន៖ 0';
+            if (selectedId && products.some(p => p.id === selectedId)) {
+                select.value = selectedId;
             }
         }
 
@@ -1564,19 +1693,31 @@
             }
         }
 
+        function updateSelectedProductStockInfo() {
+            const prodId = document.getElementById('stockProductSelect').value;
+            const prod = products.find(p => p.id === prodId);
+            const balanceLabel = document.getElementById('stockModalCurrentBalance');
+            if (prod) {
+                balanceLabel.textContent = `ស្តុកបច្ចុប្បន្នរបស់ [${prod.sku}]៖ ${Number(prod.stock) || 0} ${prod.unit}`;
+            } else {
+                balanceLabel.textContent = 'ស្តុកបច្ចុប្បន្ន៖ 0';
+            }
+        }
+
         function addStockLogEntry(product, type, qty, balanceAfter, note) {
             const now = new Date();
-            const timestamp = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            const timeLabel = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
             stockLogs.unshift({
                 id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                timestamp,
+                time: timeLabel,
+                productId: product.id,
                 sku: product.sku,
                 name: product.name,
                 unit: product.unit,
-                type,
-                qty,
-                balanceAfter,
-                note: note || (type === 'IN' ? 'បញ្ចូលស្តុក' : 'ដកស្តុកចេញ')
+                type: type, // 'IN' or 'OUT'
+                qty: qty,
+                balanceAfter: balanceAfter,
+                note: note || ''
             });
             if (stockLogs.length > 300) {
                 stockLogs = stockLogs.slice(0, 300);
@@ -1586,13 +1727,14 @@
 
         function submitStockTransaction(event) {
             event.preventDefault();
+            if (!requireAdminAccess('កែប្រែស្តុក')) return;
             const type = document.querySelector('input[name="stockTxType"]:checked').value;
             const prodId = document.getElementById('stockProductSelect').value;
             const qty = parseInt(document.getElementById('stockTxQty').value, 10);
             const note = document.getElementById('stockTxNote').value.trim();
 
             if (!prodId || isNaN(qty) || qty <= 0) {
-                showToast('សូមបញ្ចូលចំនួនស្តុកឱ្យបានត្រឹមត្រូវ');
+                showToast('សូមជ្រើសរើសទំនិញ និងបញ្ចូលចំនួនធំជាង 0');
                 return;
             }
 
@@ -1601,85 +1743,116 @@
 
             const currentStock = Number(products[idx].stock) || 0;
             if (type === 'OUT' && qty > currentStock) {
-                showToast(`ស្តុកមិនគ្រប់គ្រាន់សម្រាប់ដកចេញទេ (មានតែ ${currentStock} ${products[idx].unit})`);
+                showToast(`ស្តុកមិនគ្រប់គ្រាន់ទេ! (ស្តុកមានតែ ${currentStock} ${products[idx].unit})`);
                 return;
             }
 
-            const newStock = type === 'IN' ? currentStock + qty : currentStock - qty;
+            const newStock = type === 'IN' ? (currentStock + qty) : (currentStock - qty);
             products[idx].stock = newStock;
             saveProducts();
 
-            addStockLogEntry(products[idx], type, qty, newStock, note);
+            const defaultNote = type === 'IN' ? 'បញ្ចូលស្តុកថ្មី (Stock In)' : 'ដកស្តុកចេញ (Stock Out)';
+            addStockLogEntry(products[idx], type, qty, newStock, note || defaultNote);
 
-            document.getElementById('stockTxQty').value = '';
-            document.getElementById('stockTxNote').value = '';
-            populateStockProductSelect();
-            document.getElementById('stockProductSelect').value = prodId;
+            populateStockProductSelect(prodId);
             updateSelectedProductStockInfo();
             renderStockHistoryTable();
             renderProducts();
+            document.getElementById('stockTxQty').value = '';
+            document.getElementById('stockTxNote').value = '';
 
             showToast(type === 'IN'
-                ? `បានបញ្ចូលស្តុក +${qty} ${products[idx].unit} (សល់ ${newStock})`
-                : `បានដកស្តុក −${qty} ${products[idx].unit} (សល់ ${newStock})`
-            );
+                ? `បានបញ្ចូល Stock In +${qty} ${products[idx].unit} (សល់៖ ${newStock})`
+                : `បានដក Stock Out −${qty} ${products[idx].unit} (សល់៖ ${newStock})`);
+        }
+
+        function confirmOrderAndDeductStock() {
+            if (!requireAdminAccess('កាត់ស្តុក')) return;
+            const selected = products.filter(p => (cart[p.id] || 0) > 0);
+            if (selected.length === 0) return;
+
+            const custName = document.getElementById('customerName').value.trim() || 'អតិថិជនទូទៅ';
+            let deductedCount = 0;
+
+            selected.forEach(item => {
+                const orderQty = cart[item.id];
+                const idx = products.findIndex(p => p.id === item.id);
+                if (idx !== -1) {
+                    const currentStock = Number(products[idx].stock) || 0;
+                    const newStock = Math.max(0, currentStock - orderQty);
+                    products[idx].stock = newStock;
+                    addStockLogEntry(products[idx], 'OUT', orderQty, newStock, `កម្មង់ដោយ៖ ${custName}`);
+                    deductedCount++;
+                }
+            });
+
+            saveProducts();
+            cart = {};
+            saveCart();
+            renderProducts();
+            updateSummaryBar();
+            closeSummaryModal();
+            showToast(`បានបញ្ជាក់ និងកាត់ស្តុក ${deductedCount} មុខរួចរាល់!`);
         }
 
         function renderStockHistoryTable() {
             const tbody = document.getElementById('stockHistoryTableBody');
             if (!stockLogs || stockLogs.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">មិនទាន់មានប្រវត្តិ Stock In / Stock Out នៅឡើយទេ</td></tr>';
+                tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">មិនទាន់មានប្រវត្តិ Stock In / Stock Out នៅឡើយទេ</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = stockLogs.map(log => `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-2 px-2.5 text-[11px] text-slate-500 whitespace-nowrap">${escapeHtml(log.timestamp)}</td>
-                    <td class="py-2 px-2.5">
-                        <span class="font-mono text-[10px] font-bold text-slate-700 block">${escapeHtml(log.sku)}</span>
-                        <span class="text-[11px] text-slate-800 line-clamp-1">${escapeHtml(log.name)}</span>
-                    </td>
-                    <td class="py-2 px-2.5 whitespace-nowrap">
-                        ${log.type === 'IN'
-                            ? '<span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold text-[10px]">Stock In</span>'
-                            : '<span class="px-1.5 py-0.5 bg-rose-100 text-rose-800 rounded font-bold text-[10px]">Stock Out</span>'
-                        }
-                    </td>
-                    <td class="py-2 px-2.5 text-right font-bold whitespace-nowrap ${log.type === 'IN' ? 'text-emerald-700' : 'text-rose-700'}">
-                        ${log.type === 'IN' ? '+' : '−'}${log.qty} ${escapeHtml(log.unit)}
-                    </td>
-                    <td class="py-2 px-2.5 text-right font-semibold text-slate-800 whitespace-nowrap">${log.balanceAfter}</td>
-                    <td class="py-2 px-2.5 text-[11px] text-slate-600 max-w-[140px] truncate" title="${escapeHtml(log.note)}">${escapeHtml(log.note)}</td>
-                </tr>
-            `).join('');
+            tbody.innerHTML = stockLogs.slice(0, 50).map(log => {
+                const isIn = log.type === 'IN';
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-2 px-2.5 text-[11px] text-slate-500 whitespace-nowrap">${escapeHtml(log.time)}</td>
+                        <td class="py-2 px-2.5">
+                            <span class="font-mono font-bold text-slate-800 block">${escapeHtml(log.sku)}</span>
+                            <span class="text-[11px] text-slate-500 line-clamp-1">${escapeHtml(log.name)}</span>
+                        </td>
+                        <td class="py-2 px-2.5 whitespace-nowrap">
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isIn ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                                ${isIn ? 'Stock In' : 'Stock Out'}
+                            </span>
+                        </td>
+                        <td class="py-2 px-2.5 text-right font-bold whitespace-nowrap ${isIn ? 'text-emerald-600' : 'text-rose-600'}">
+                            ${isIn ? '+' : '−'}${log.qty} ${escapeHtml(log.unit || '')}
+                        </td>
+                        <td class="py-2 px-2.5 text-right font-semibold text-slate-800 whitespace-nowrap">${log.balanceAfter}</td>
+                        <td class="py-2 px-2.5 text-[11px] text-slate-600 max-w-[160px] truncate" title="${escapeHtml(log.note)}">${escapeHtml(log.note)}</td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         function clearStockLogs() {
+            if (!requireAdminAccess('លុបប្រវត្តិស្តុក')) return;
             stockLogs = [];
             saveStockLogs();
             renderStockHistoryTable();
-            showToast('បានសម្អាតប្រវត្តិស្តុករួចរាល់');
+            showToast('បានលុបប្រវត្តិចលនាស្តុករួចរាល់');
         }
 
         function exportStockLogsCsv() {
             if (!stockLogs || stockLogs.length === 0) {
-                showToast('មិនមានប្រវត្តិស្តុកសម្រាប់ទាញយកទេ');
+                showToast('មិនមានទិន្នន័យប្រវត្តិស្តុកដើម្បីទាញយកទេ');
                 return;
             }
             const dateStr = new Date().toISOString().slice(0, 10);
             const rows = [
-                ['ថ្ងៃ/ម៉ោង', 'កូដ SKU', 'ឈ្មោះមុខទំនិញ', 'ប្រភេទ', 'ចំនួន', 'ឯកតា', 'ស្តុកនៅសល់', 'ចំណាំ']
+                ['ថ្ងៃ/ម៉ោង', 'កូដ SKU', 'ឈ្មោះទំនិញ', 'ប្រភេទ', 'ចំនួន', 'ឯកតា', 'ស្តុកសល់', 'ចំណាំ']
             ];
             stockLogs.forEach(log => {
                 rows.push([
-                    `"${log.timestamp}"`,
-                    `"${log.sku.replace(/"/g, '""')}"`,
-                    `"${log.name.replace(/"/g, '""')}"`,
+                    `"${String(log.time || '').replace(/"/g, '""')}"`,
+                    `"${String(log.sku || '').replace(/"/g, '""')}"`,
+                    `"${String(log.name || '').replace(/"/g, '""')}"`,
                     log.type === 'IN' ? 'Stock In' : 'Stock Out',
                     log.qty,
-                    `"${log.unit}"`,
+                    `"${String(log.unit || '').replace(/"/g, '""')}"`,
                     log.balanceAfter,
-                    `"${(log.note || '').replace(/"/g, '""')}"`
+                    `"${String(log.note || '').replace(/"/g, '""')}"`
                 ]);
             });
             const csvContent = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
@@ -1695,50 +1868,23 @@
             showToast('បានទាញយកប្រវត្តិស្តុកជា Excel (CSV) រួចរាល់!');
         }
 
-        function confirmOrderAndDeductStock() {
-            const selected = products.filter(p => (cart[p.id] || 0) > 0);
-            if (selected.length === 0) return;
-
-            const custName = document.getElementById('customerName').value.trim() || 'អតិថិជនទូទៅ';
-            let deductedCount = 0;
-
-            selected.forEach(item => {
-                const orderQty = cart[item.id];
-                const idx = products.findIndex(p => p.id === item.id);
-                if (idx !== -1) {
-                    const currentStock = Number(products[idx].stock) || 0;
-                    const newStock = Math.max(0, currentStock - orderQty);
-                    products[idx].stock = newStock;
-                    addStockLogEntry(products[idx], 'OUT', orderQty, newStock, `បញ្ជាក់កម្មង់៖ ${custName}`);
-                    deductedCount++;
-                }
-            });
-
-            saveProducts();
-            copySummaryToClipboard();
-            cart = {};
-            saveCart();
-            renderProducts();
-            updateSummaryBar();
-            closeSummaryModal();
-            showToast(`បានកាត់ស្តុកចេញ ${deductedCount} មុខ និង Copy បញ្ជីរួចរាល់!`);
-        }
-
         // ==========================================
         // 11. TOAST NOTIFICATION
         // ==========================================
         let toastTimer = null;
-        function showToast(msg) {
+        function showToast(message) {
             const banner = document.getElementById('toastBanner');
-            document.getElementById('toastText').textContent = msg;
-            banner.classList.remove('translate-x-full', 'opacity-0');
+            const textEl = document.getElementById('toastText');
+            textEl.textContent = message;
+
+            banner.classList.remove('translate-x-full', 'opacity-0', 'pointer-events-none');
             banner.classList.add('translate-x-0', 'opacity-100');
 
-            clearTimeout(toastTimer);
+            if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
                 banner.classList.remove('translate-x-0', 'opacity-100');
-                banner.classList.add('translate-x-full', 'opacity-0');
-            }, 3200);
+                banner.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
+            }, 2800);
         }
     </script>
 </body>
