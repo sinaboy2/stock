@@ -58,6 +58,102 @@
             }
         }
     </style>
+    <style id="ui-polish">
+        /* ===== UI Polish: រូបរាងស្អាតជាងមុន (មិនប៉ះពាល់មុខងារ) ===== */
+        html { scroll-behavior: smooth; }
+        body {
+            background: radial-gradient(1200px 380px at 50% -120px, #dbeafe 0%, rgba(219,234,254,0) 70%), linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%) fixed;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Header */
+        body > header {
+            background: rgba(255,255,255,.82);
+            backdrop-filter: saturate(180%) blur(14px);
+            -webkit-backdrop-filter: saturate(180%) blur(14px);
+            border-bottom: 1px solid rgba(226,232,240,.9);
+            box-shadow: 0 6px 24px -12px rgba(30,64,175,.18);
+        }
+        body > header .w-9.h-9.rounded-xl {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            box-shadow: 0 6px 14px -4px rgba(37,99,235,.55);
+        }
+
+        /* Sections / panels */
+        main > section {
+            border-radius: 20px;
+            border: 1px solid rgba(226,232,240,.9);
+            box-shadow: 0 10px 30px -18px rgba(15,23,42,.25);
+            background: rgba(255,255,255,.96);
+        }
+        input[type=text], input[type=number], input[type=password], select, textarea {
+            transition: border-color .15s, box-shadow .15s, background-color .15s;
+        }
+        input:focus, select:focus, textarea:focus {
+            box-shadow: 0 0 0 4px rgba(59,130,246,.14) !important;
+        }
+
+        /* Buttons */
+        button { transition: transform .12s ease, box-shadow .15s ease, background-color .15s ease; }
+        button:active { transform: scale(.97); }
+        body > header button.bg-blue-600,
+        #voiceSearchBtn {
+            background-image: linear-gradient(135deg, #2563eb, #4f46e5);
+            box-shadow: 0 8px 18px -8px rgba(37,99,235,.7);
+        }
+
+        /* Product cards */
+        .catalog-grid article {
+            border-radius: 16px;
+            border-color: #e2e8f0;
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+            box-shadow: 0 2px 6px -2px rgba(15,23,42,.08);
+        }
+        .catalog-grid article:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 30px -16px rgba(30,64,175,.35);
+            border-color: #bfdbfe;
+        }
+        .catalog-grid article img { transition: transform .35s ease; }
+        .catalog-grid article:hover img { transform: scale(1.06); }
+        .catalog-grid article .relative.aspect-square { border-radius: 12px; }
+        .catalog-grid article .qty-btn-mobile.bg-blue-600 {
+            background-image: linear-gradient(135deg, #2563eb, #4f46e5);
+        }
+
+        /* Modals */
+        .fixed.inset-0[class*="bg-slate-900"] {
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        .fixed.inset-0[class*="bg-slate-900"] > div {
+            border-radius: 22px;
+            box-shadow: 0 30px 70px -20px rgba(15,23,42,.55);
+            animation: modalIn .18s ease-out;
+        }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+        /* Bottom summary bar */
+        body > div.fixed.bottom-0 {
+            border-radius: 20px 20px 0 0;
+            border-top: 1px solid rgba(226,232,240,.9);
+            box-shadow: 0 -14px 34px -14px rgba(15,23,42,.22);
+        }
+        body > div.fixed.bottom-0 button.bg-sky-600 {
+            background-image: linear-gradient(135deg, #0284c7, #2563eb);
+            box-shadow: 0 8px 18px -8px rgba(2,132,199,.7);
+        }
+
+        /* Floating Telegram button */
+        #floatingTelegramBtn { box-shadow: 0 14px 28px -8px rgba(14,165,233,.65); }
+        #floatingTelegramBtn:hover { filter: brightness(1.05); }
+
+        /* Toast */
+        #toast { border-radius: 14px; box-shadow: 0 18px 40px -14px rgba(15,23,42,.6); }
+    </style>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
     <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-2xs">
@@ -105,6 +201,14 @@
                     </svg>
                     <span class="hidden md:inline">Paste ពី Excel</span>
                     <span class="md:hidden">Excel</span>
+                </button>
+
+                <button type="button" onclick="openDeleteToolsModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-rose-800 bg-rose-50 hover:bg-rose-100 rounded-xl border border-rose-200 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                    <span>លុបទំនិញ</span>
+                    <span id="deleteSelBadge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">0</span>
                 </button>
 
                 <button type="button" onclick="openAddModal()" class="admin-only-control hidden inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-2xs transition">
@@ -865,6 +969,63 @@
         </div>
     </div>
 
+    <!-- MODAL: Delete Tools (Delete Selected / By Category / All) -->
+    <div id="deleteToolsModal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-rose-50">
+                <div>
+                    <h3 class="font-bold text-rose-950 text-base">លុបទំនិញ (Delete Products)</h3>
+                    <p class="text-xs text-rose-700">ការលុបមិនអាចយកមកវិញបានទេ ហើយប៉ះពាល់គ្រប់ឧបករណ៍</p>
+                </div>
+                <button type="button" onclick="closeDeleteToolsModal()" class="p-1 text-slate-400 hover:text-slate-600 rounded-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4 overflow-y-auto">
+                <!-- 1. Delete selected -->
+                <div class="p-3.5 border border-slate-200 rounded-2xl space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="text-sm font-bold text-slate-800">១. លុបទំនិញដែលបានជ្រើសរើស</h4>
+                        <span id="deleteSelCountText" class="text-xs font-semibold text-rose-700">បានជ្រើស 0 មុខ</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500">ដាក់ធីកលើប្រអប់តូចខាងក្រោមរូបទំនិញនីមួយៗ (ជ្រុងខាងឆ្វេង) ឬចុចប៊ូតុងខាងក្រោម</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="selectAllVisibleForDelete()" class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">ជ្រើសទាំងអស់ដែលកំពុងបង្ហាញ</button>
+                        <button type="button" onclick="clearDeleteSelection()" class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">ដកការជ្រើសរើស</button>
+                        <button type="button" onclick="deleteSelectedProducts()" class="px-3.5 py-1.5 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition">លុបដែលបានជ្រើស</button>
+                    </div>
+                </div>
+
+                <!-- 2. Delete by category -->
+                <div class="p-3.5 border border-slate-200 rounded-2xl space-y-2.5">
+                    <h4 class="text-sm font-bold text-slate-800">២. លុបតាមប្រភេទ (Category)</h4>
+                    <div class="flex items-center gap-2">
+                        <select id="deleteCategorySelect" class="flex-1 min-w-0 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-rose-500"></select>
+                        <button type="button" onclick="deleteProductsByCategory()" class="px-3.5 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shrink-0 transition">លុបប្រភេទនេះ</button>
+                    </div>
+                </div>
+
+                <!-- 3. Delete all -->
+                <div class="p-3.5 border border-rose-300 bg-rose-50/60 rounded-2xl space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="text-sm font-bold text-rose-900">៣. លុបទំនិញទាំងអស់ (Delete All)</h4>
+                        <span id="deleteAllCountText" class="text-xs font-semibold text-rose-700">0 មុខ</span>
+                    </div>
+                    <p class="text-[11px] text-rose-800">វាយពាក្យ <strong>DELETE</strong> ដើម្បីបញ្ជាក់</p>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="deleteAllConfirmInput" placeholder="DELETE" autocomplete="off" class="flex-1 min-w-0 px-3 py-2 bg-white border border-rose-200 rounded-xl text-sm tracking-widest focus:outline-none focus:border-rose-500">
+                        <button type="button" onclick="deleteAllProducts()" class="px-3.5 py-2 text-xs font-bold text-white bg-rose-700 hover:bg-rose-800 rounded-xl shrink-0 transition">លុបទាំងអស់</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3 border-t border-slate-100 bg-slate-50 flex justify-end">
+                <button type="button" onclick="closeDeleteToolsModal()" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-200 hover:bg-slate-300 rounded-xl transition">បិទ</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[75] hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-slate-700/80 max-w-[90vw]">
         <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
@@ -874,7 +1035,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot, collection, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection, writeBatch, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         import { getAnalytics, isSupported, logEvent } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
 
         // ប្រសិនបើអ្នកបើកលើ VS Code Live Server ឬ Hosting ផ្ទាល់ខ្លួន សូមដាក់ firebaseConfig របស់អ្នកនៅទីនេះ៖
@@ -893,6 +1054,8 @@
         let analytics = null;
         let currentCloudUser = null;
         let cloudSyncReady = false;
+        let localMutationSeq = 0;
+        let cloudPermissionBlocked = false;
 
         function getAppNamespaceId() {
             if (typeof __app_id !== 'undefined' && __app_id) {
@@ -952,7 +1115,14 @@
 
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
-                db = getFirestore(app);
+                try {
+                    db = initializeFirestore(app, {
+                        localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+                    });
+                } catch (cacheErr) {
+                    console.warn('Persistent cache unavailable, using default Firestore:', cacheErr);
+                    db = getFirestore(app);
+                }
                 try {
                     if (typeof getAnalytics === 'function' && await isSupported()) {
                         analytics = getAnalytics(app);
@@ -1004,6 +1174,8 @@
             }
         }
 
+        let suppressProductSeed = false;
+
         function subscribeToCloudData() {
             if (!db || !currentCloudUser) return;
 
@@ -1014,7 +1186,14 @@
                 async (snapshot) => {
                     if (snapshot.empty && !seededDefaultProducts) {
                         seededDefaultProducts = true;
-                        try {
+                        // បើធ្លាប់លុបទំនិញទាំងអស់ដោយចេតនា មិនត្រូវបង្កើតទំនិញគំរូឡើងវិញទេ
+                        let alreadySeeded = suppressProductSeed;
+                        if (!alreadySeeded) {
+                            try {
+                                alreadySeeded = (await getDoc(getPublicDocRef('meta', 'productsSeeded'))).exists();
+                            } catch (metaErr) {}
+                        }
+                        if (!alreadySeeded) try {
                             const batch = writeBatch(db);
                             const initialItems = products.length > 0 ? products : defaultProducts;
                             initialItems.forEach((item, index) => {
@@ -1029,24 +1208,35 @@
                         } catch (seedErr) {
                             console.error('Seed products error:', seedErr);
                         }
-                        return;
+                        if (!alreadySeeded) return;
                     }
 
                     const remoteProducts = [];
                     snapshot.forEach((docSnap) => {
                         const data = docSnap.data();
                         if (data) {
+                            const remoteSeq = Number(data._mutationSeq || 0);
+                            const localProd = products.find(p => p.id === docSnap.id);
+                            const localSeq = Number((localProd && localProd._mutationSeq) || 0);
+                            const chosen = (localProd && localSeq > remoteSeq)
+                                ? { ...localProd }
+                                : { ...data, id: docSnap.id };
+
                             remoteProducts.push({
-                                ...data,
+                                ...chosen,
                                 id: docSnap.id,
-                                stock: Number.isFinite(Number(data.stock)) ? Math.max(0, Math.floor(Number(data.stock))) : 0,
-                                image: data.image || makeSvgPlaceholder(data.sku || data.name)
+                                stock: Number.isFinite(Number(chosen.stock)) ? Math.max(0, Math.floor(Number(chosen.stock))) : 0,
+                                image: chosen.image || makeSvgPlaceholder(chosen.sku || chosen.name),
+                                _mutationSeq: Math.max(remoteSeq, localSeq)
                             });
                         }
                     });
 
                     remoteProducts.sort((a, b) => (Number(a.sortOrder ?? 0) - Number(b.sortOrder ?? 0)));
                     products = remoteProducts;
+                    try {
+                        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+                    } catch (e) {}
                     populateCategories();
                     renderProducts();
 
@@ -1059,6 +1249,10 @@
                 },
                 (err) => {
                     console.error('Products snapshot error:', err);
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                        updateCloudSyncBadge('offline', 'Firestore Rules បិទ (ប្រើ Local Save)');
+                    }
                 }
             );
 
@@ -1167,53 +1361,170 @@
         }
 
         window.cloudSyncBridge = {
-            isReady: () => Boolean(cloudSyncReady && db && currentCloudUser),
+            isReady: () => Boolean(cloudSyncReady && db && currentCloudUser && !cloudPermissionBlocked),
             upsertProduct: async (productObj, sortOrder = 0) => {
-                if (!db || !currentCloudUser || !productObj || !productObj.id) return;
-                await setDoc(getPublicDocRef('products', productObj.id), {
-                    ...productObj,
-                    sortOrder,
-                    updatedAt: Date.now()
-                }, { merge: true });
-            },
-            replaceAllProducts: async (newProductsList) => {
-                if (!db || !currentCloudUser) return;
-                const batch = writeBatch(db);
-                const newIds = new Set(newProductsList.map(p => p.id));
-                products.forEach(oldP => {
-                    if (!newIds.has(oldP.id)) {
-                        batch.delete(getPublicDocRef('products', oldP.id));
-                    }
-                });
-                newProductsList.forEach((item, idx) => {
-                    batch.set(getPublicDocRef('products', item.id), {
-                        ...item,
-                        sortOrder: idx,
+                if (!db || !currentCloudUser || cloudPermissionBlocked || !productObj || !productObj.id) return;
+                try {
+                    await setDoc(getPublicDocRef('products', productObj.id), {
+                        ...productObj,
+                        sortOrder,
                         updatedAt: Date.now()
                     }, { merge: true });
-                });
-                await batch.commit();
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                        updateCloudSyncBadge('offline', 'Firestore Rules បិទ (ប្រើ Local Save)');
+                    }
+                    throw err;
+                }
+            },
+            replaceAllProducts: async (newProductsList) => {
+                if (!db || !currentCloudUser || cloudPermissionBlocked) return;
+                try {
+                    // Firestore អនុញ្ញាតត្រឹម 500 ប្រតិបត្តិការក្នុងមួយ batch → បែងចែកជាបំណែក ៤០០
+                    const ops = [];
+                    const newIds = new Set(newProductsList.map(p => p.id));
+                    products.forEach(oldP => {
+                        if (!newIds.has(oldP.id)) {
+                            ops.push(b => b.delete(getPublicDocRef('products', oldP.id)));
+                        }
+                    });
+                    newProductsList.forEach((item, idx) => {
+                        ops.push(b => b.set(getPublicDocRef('products', item.id), {
+                            ...item,
+                            sortOrder: idx,
+                            updatedAt: Date.now()
+                        }, { merge: true }));
+                    });
+                    for (let k = 0; k < ops.length; k += 400) {
+                        const batch = writeBatch(db);
+                        ops.slice(k, k + 400).forEach(fn => fn(batch));
+                        await batch.commit();
+                    }
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                        updateCloudSyncBadge('offline', 'Firestore Rules បិទ (ប្រើ Local Save)');
+                    }
+                    throw err;
+                }
+            },
+            // លុបទំនិញតែមួយ (មិនសរសេរទំនិញផ្សេងទៀតឡើងវិញទេ)
+            deleteProduct: async (productId) => {
+                if (!db || !currentCloudUser || cloudPermissionBlocked || !productId) return;
+                try {
+                    await deleteDoc(getPublicDocRef('products', productId));
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') cloudPermissionBlocked = true;
+                    throw err;
+                }
+            },
+            // លុបទំនិញច្រើនមុខ (បែងចែកជាបំណែក ៤០០)
+            deleteMany: async (ids) => {
+                if (!db || !currentCloudUser || cloudPermissionBlocked) throw new Error('CLOUD_NOT_READY');
+                if (!Array.isArray(ids) || ids.length === 0) return;
+                suppressProductSeed = true;
+                try {
+                    for (let k = 0; k < ids.length; k += 400) {
+                        const batch = writeBatch(db);
+                        ids.slice(k, k + 400).forEach(id => batch.delete(getPublicDocRef('products', id)));
+                        await batch.commit();
+                    }
+                    await setDoc(getPublicDocRef('meta', 'productsSeeded'), { seeded: true, updatedAt: Date.now() }, { merge: true });
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') cloudPermissionBlocked = true;
+                    throw err;
+                }
+            },
+            // បន្ថែមទំនិញថ្មីច្រើនមុខ (បែងចែកជាបំណែក ៤០០)
+            upsertMany: async (list) => {
+                if (!db || !currentCloudUser || cloudPermissionBlocked || !Array.isArray(list)) return;
+                try {
+                    for (let k = 0; k < list.length; k += 400) {
+                        const batch = writeBatch(db);
+                        list.slice(k, k + 400).forEach(item => {
+                            batch.set(getPublicDocRef('products', item.id), { ...item, updatedAt: Date.now() }, { merge: true });
+                        });
+                        await batch.commit();
+                    }
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') cloudPermissionBlocked = true;
+                    throw err;
+                }
             },
             saveGlobalSettings: async (partialSettings) => {
-                if (!db || !currentCloudUser) return;
-                await setDoc(getPublicDocRef('app_settings', 'global_config'), {
-                    ...partialSettings,
-                    updatedAt: Date.now()
-                }, { merge: true });
+                if (!db || !currentCloudUser || cloudPermissionBlocked) return;
+                try {
+                    await setDoc(getPublicDocRef('app_settings', 'global_config'), {
+                        ...partialSettings,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                        updateCloudSyncBadge('offline', 'Firestore Rules បិទ (ប្រើ Local Save)');
+                    }
+                    throw err;
+                }
+            },
+            // កែស្តុកបែប Transaction៖ អានស្តុកចុងក្រោយពី Cloud រួចសរសេរភ្លាមៗ មិនសរសេរជាន់គ្នា
+            adjustStock: async (productId, delta, opts = {}) => {
+                if (!db || !currentCloudUser || cloudPermissionBlocked || !productId) throw new Error('CLOUD_NOT_READY');
+                const ref = getPublicDocRef('products', productId);
+                try {
+                    return await runTransaction(db, async (tx) => {
+                        const snap = await tx.get(ref);
+                        if (!snap.exists()) throw new Error('PRODUCT_NOT_FOUND');
+                        const current = Math.max(0, Math.floor(Number(snap.data().stock) || 0));
+                        let next;
+                        if (typeof opts.absolute === 'number') {
+                            next = Math.max(0, Math.floor(opts.absolute));
+                        } else {
+                            if (opts.strictOut && delta < 0 && current < Math.abs(delta)) {
+                                const e = new Error('INSUFFICIENT_STOCK');
+                                e.currentStock = current;
+                                throw e;
+                            }
+                            next = Math.max(0, current + delta);
+                        }
+                        tx.update(ref, { stock: next, updatedAt: Date.now() });
+                        return { before: current, after: next };
+                    });
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                        updateCloudSyncBadge('offline', 'Firestore Rules បិទ (ប្រើ Local Save)');
+                    }
+                    throw err;
+                }
             },
             addStockLogDoc: async (logEntry) => {
-                if (!db || !currentCloudUser || !logEntry || !logEntry.id) return;
-                await setDoc(getPublicDocRef('stock_logs', logEntry.id), {
-                    ...logEntry,
-                    createdAtMs: Date.now()
-                });
+                if (!db || !currentCloudUser || cloudPermissionBlocked || !logEntry || !logEntry.id) return;
+                try {
+                    await setDoc(getPublicDocRef('stock_logs', logEntry.id), {
+                        ...logEntry,
+                        createdAtMs: Date.now()
+                    });
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                    }
+                    throw err;
+                }
             },
             addAdminHistoryDoc: async (historyEntry) => {
-                if (!db || !currentCloudUser || !historyEntry || !historyEntry.id) return;
-                await setDoc(getPublicDocRef('admin_stock_history', historyEntry.id), {
-                    ...historyEntry,
-                    createdAtMs: Date.now()
-                });
+                if (!db || !currentCloudUser || cloudPermissionBlocked || !historyEntry || !historyEntry.id) return;
+                try {
+                    await setDoc(getPublicDocRef('admin_stock_history', historyEntry.id), {
+                        ...historyEntry,
+                        createdAtMs: Date.now()
+                    });
+                } catch (err) {
+                    if (err && err.code === 'permission-denied') {
+                        cloudPermissionBlocked = true;
+                    }
+                    throw err;
+                }
             }
         };
 
@@ -1401,21 +1712,114 @@
         }
 
         function loadState() {
-            products = structuredClone(defaultProducts);
+            try {
+                const savedProds = localStorage.getItem(STORAGE_KEY_PRODUCTS);
+                if (savedProds) {
+                    const parsed = JSON.parse(savedProds);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        products = parsed.map(item => ({
+                            ...item,
+                            stock: Number.isFinite(Number(item.stock)) ? Math.max(0, Math.floor(Number(item.stock))) : 0,
+                            image: item.image || makeSvgPlaceholder(item.sku || item.name)
+                        }));
+                    } else {
+                        products = structuredClone(defaultProducts);
+                    }
+                } else {
+                    products = structuredClone(defaultProducts);
+                }
+            } catch (e) {
+                products = structuredClone(defaultProducts);
+            }
+
+            try {
+                const savedLogs = localStorage.getItem(STORAGE_KEY_STOCK_LOGS);
+                stockLogs = savedLogs ? JSON.parse(savedLogs) : [];
+                if (!Array.isArray(stockLogs)) stockLogs = [];
+            } catch (e) {
+                stockLogs = [];
+            }
+
+            try {
+                const savedHistory = localStorage.getItem(STORAGE_KEY_ADMIN_STOCK_HISTORY);
+                adminStockHistory = savedHistory ? JSON.parse(savedHistory) : [];
+                if (!Array.isArray(adminStockHistory)) adminStockHistory = [];
+            } catch (e) {
+                adminStockHistory = [];
+            }
+
+            try {
+                const savedAdmins = localStorage.getItem(STORAGE_KEY_ADMIN_ACCOUNTS);
+                const parsedAdmins = savedAdmins ? JSON.parse(savedAdmins) : null;
+                if (Array.isArray(parsedAdmins) && parsedAdmins.length > 0) {
+                    adminAccounts = parsedAdmins;
+                } else {
+                    adminAccounts = [{
+                        id: 'admin_main',
+                        name: DEFAULT_MAIN_ADMIN_NAME,
+                        pin: getAdminPinCode(),
+                        isPrimary: true
+                    }];
+                }
+            } catch (e) {
+                adminAccounts = [{
+                    id: 'admin_main',
+                    name: DEFAULT_MAIN_ADMIN_NAME,
+                    pin: getAdminPinCode(),
+                    isPrimary: true
+                }];
+            }
+
             cart = {};
-            stockLogs = [];
-            adminAccounts = [{
-                id: 'admin_main',
-                name: DEFAULT_MAIN_ADMIN_NAME,
-                pin: getAdminPinCode(),
-                isPrimary: true
-            }];
-            adminStockHistory = [];
             customerPresets = [...defaultCustomerPresets];
             notePresets = [...defaultNotePresets];
             adConfig = structuredClone(defaultAdConfig);
 
             renderCustomerPresetsSelect();
+        }
+
+        function saveProducts() {
+            localMutationSeq += 1;
+            const seqNow = localMutationSeq;
+            products = products.map((p, idx) => ({
+                ...p,
+                stock: Number.isFinite(Number(p.stock)) ? Math.max(0, Math.floor(Number(p.stock))) : 0,
+                sortOrder: idx,
+                _mutationSeq: seqNow
+            }));
+
+            try {
+                localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+            } catch (localErr) {
+                console.warn('Local storage save warning:', localErr);
+            }
+
+            if (window.cloudSyncBridge && window.cloudSyncBridge.isReady()) {
+                window.cloudSyncBridge.replaceAllProducts(products).catch(err => {
+                    console.error('Cloud saveProducts error:', err);
+                    if (err && err.code === 'permission-denied') {
+                        showToast('បានរក្សាទុកក្នុង Browser រួចរាល់ (Firestore Rules ត្រូវការបើក Read/Write)');
+                    } else {
+                        showToast('រក្សាទុកទៅ Cloud មានបញ្ហា សូមពិនិត្យទំហំរូបភាព/អ៊ីនធឺណិត');
+                    }
+                });
+            }
+        }
+
+        function saveCart() {
+            // Per-user session cart kept in memory
+        }
+
+        function saveStockLogs() {
+            try {
+                localStorage.setItem(STORAGE_KEY_STOCK_LOGS, JSON.stringify(stockLogs.slice(0, 200)));
+            } catch (e) {}
+            try {
+                localStorage.setItem(STORAGE_KEY_ADMIN_STOCK_HISTORY, JSON.stringify(adminStockHistory.slice(0, 300)));
+            } catch (e) {}
+            try {
+                localStorage.setItem(STORAGE_KEY_ADMIN_ACCOUNTS, JSON.stringify(adminAccounts));
+            } catch (e) {}
         }
 
         function saveProducts() {
@@ -1855,6 +2259,7 @@
                                 <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-slate-900/75 text-white text-[10px] font-medium backdrop-blur-2xs">
                                     ${escapeHtml(p.category || 'ទូទៅ')}
                                 </span>
+                                ${isAdminMode ? `<label class="absolute bottom-1 left-1 w-6 h-6 rounded-md bg-white/95 border border-slate-300 flex items-center justify-center shadow-2xs cursor-pointer" title="ជ្រើសរើសដើម្បីលុប"><input type="checkbox" class="w-4 h-4 accent-rose-600" ${deleteSelection.has(p.id) ? 'checked' : ''} onchange="toggleDeleteSelect('${escapeAttr(p.id)}', this.checked)"></label>` : ''}
                                 ${isSelected ? `<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-bold shadow-2xs">${qty}</span>` : ''}
                             </div>
 
@@ -2208,34 +2613,56 @@
         }
 
         function confirmOrderAndDeductStock() {
-            requireAdminAccess(() => {
+            requireAdminAccess(async () => {
                 const items = getSelectedOrderItems();
                 if (items.length === 0) return;
 
                 const custName = document.getElementById('customerName').value.trim() || 'អតិថិជនទូទៅ';
-                items.forEach(entry => {
+                const useCloud = Boolean(window.cloudSyncBridge && window.cloudSyncBridge.isReady());
+                let failed = 0;
+
+                for (const entry of items) {
                     const idx = products.findIndex(p => p.id === entry.product.id);
-                    if (idx !== -1) {
-                        const currentStock = Number(products[idx].stock) || 0;
-                        const nextStock = Math.max(0, currentStock - entry.qty);
-                        const actualDeducted = currentStock - nextStock;
-                        products[idx].stock = nextStock;
-                        if (actualDeducted > 0) {
-                            addStockLogEntry(products[idx], 'OUT', actualDeducted, nextStock, `កម្មង់ដោយ៖ ${custName}`);
-                            recordAdminStockEdit(
-                                'កាត់ស្តុកពីការកម្មង់ (Order OUT)',
-                                products[idx],
-                                `កាត់ −${actualDeducted} ${products[idx].unit || ''} (ពី ${currentStock} ទៅ ${nextStock}) — អ្នកកម្មង់៖ ${custName}`
-                            );
+                    if (idx === -1) continue;
+
+                    let currentStock = Number(products[idx].stock) || 0;
+                    let nextStock = Math.max(0, currentStock - entry.qty);
+
+                    if (useCloud) {
+                        try {
+                            const res = await window.cloudSyncBridge.adjustStock(entry.product.id, -entry.qty);
+                            currentStock = res.before;
+                            nextStock = res.after;
+                        } catch (err) {
+                            console.error('adjustStock error:', err);
+                            failed += 1;
+                            continue;
                         }
                     }
-                });
 
-                saveProducts();
+                    const i2 = products.findIndex(p => p.id === entry.product.id);
+                    if (i2 === -1) continue;
+                    const actualDeducted = currentStock - nextStock;
+                    products[i2].stock = nextStock;
+                    if (actualDeducted > 0) {
+                        addStockLogEntry(products[i2], 'OUT', actualDeducted, nextStock, `កម្មង់ដោយ៖ ${custName}`);
+                        recordAdminStockEdit(
+                            'កាត់ស្តុកពីការកម្មង់ (Order OUT)',
+                            products[i2],
+                            `កាត់ −${actualDeducted} ${products[i2].unit || ''} (ពី ${currentStock} ទៅ ${nextStock}) — អ្នកកម្មង់៖ ${custName}`
+                        );
+                    }
+                }
+
+                if (!useCloud) saveProducts();
                 saveStockLogs();
                 renderProducts();
                 renderSummaryModalContent();
-                showToast('បានកាត់ស្តុកតាមបញ្ជីកម្មង់រួចរាល់!');
+                if (failed > 0) {
+                    showToast(`កាត់ស្តុកមិនបាន ${failed} មុខ សូមព្យាយាមម្តងទៀត`);
+                } else {
+                    showToast('បានកាត់ស្តុកតាមបញ្ជីកម្មង់រួចរាល់!');
+                }
             });
         }
 
@@ -2306,7 +2733,7 @@
 
         function saveProductForm(event) {
             event.preventDefault();
-            requireAdminAccess(() => {
+            requireAdminAccess(async () => {
                 const editId = document.getElementById('editProductId').value;
                 const sku = document.getElementById('fieldSku').value.trim();
                 const unit = document.getElementById('fieldUnit').value.trim() || 'ដុំ';
@@ -2319,13 +2746,55 @@
                 if (!sku || !name) return;
 
                 const finalImage = imageUrl || previewSrc || makeSvgPlaceholder(sku);
+                const useCloud = Boolean(window.cloudSyncBridge && window.cloudSyncBridge.isReady());
 
-                if (editId) {
-                    const idx = products.findIndex(p => p.id === editId);
-                    if (idx !== -1) {
-                        const prevStock = Number(products[idx].stock) || 0;
-                        products[idx] = {
-                            ...products[idx],
+                try {
+                    if (editId) {
+                        const idx = products.findIndex(p => p.id === editId);
+                        if (idx !== -1) {
+                            const prevStock = Number(products[idx].stock) || 0;
+                            let beforeStock = prevStock;
+                            let finalStock = stock;
+                            const updated = { ...products[idx], sku, unit, category, name, image: finalImage };
+
+                            if (useCloud) {
+                                // ព័ត៌មានទំនិញ (មិនរួមស្តុក) ដាក់ឡើង Cloud ដោយមិនប៉ះពាល់ស្តុក
+                                const { stock: _ignore, ...withoutStock } = updated;
+                                await window.cloudSyncBridge.upsertProduct(withoutStock, Number(updated.sortOrder) || idx);
+                                if (stock !== prevStock) {
+                                    const res = await window.cloudSyncBridge.adjustStock(editId, 0, { absolute: stock });
+                                    beforeStock = res.before;
+                                    finalStock = res.after;
+                                } else {
+                                    finalStock = prevStock;
+                                }
+                            }
+
+                            const i2 = products.findIndex(p => p.id === editId);
+                            if (i2 !== -1) {
+                                products[i2] = { ...updated, stock: finalStock };
+                                if (beforeStock !== finalStock) {
+                                    const delta = finalStock - beforeStock;
+                                    addStockLogEntry(
+                                        products[i2],
+                                        delta > 0 ? 'IN' : 'OUT',
+                                        Math.abs(delta),
+                                        finalStock,
+                                        `កែប្រែស្តុកផ្ទាល់ពេល Edit ទំនិញ (${beforeStock} → ${finalStock})`
+                                    );
+                                    recordAdminStockEdit(
+                                        'Edit ស្តុកតាមទម្រង់កែប្រែទំនិញ',
+                                        products[i2],
+                                        `ប្តូរស្តុកពី ${beforeStock} ទៅ ${finalStock} ${unit} (${delta > 0 ? '+' + delta : delta})`
+                                    );
+                                    saveStockLogs();
+                                }
+                            }
+                            showToast('បានកែប្រែទំនិញរួចរាល់');
+                        }
+                    } else {
+                        const newProd = {
+                            id: 'prod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                             sku,
                             unit,
                             category,
@@ -2333,47 +2802,188 @@
                             name,
                             image: finalImage
                         };
-                        if (prevStock !== stock) {
-                            const delta = stock - prevStock;
-                            const moveType = delta > 0 ? 'IN' : 'OUT';
-                            addStockLogEntry(
-                                products[idx],
-                                moveType,
-                                Math.abs(delta),
-                                stock,
-                                `កែប្រែស្តុកផ្ទាល់ពេល Edit ទំនិញ (${prevStock} → ${stock})`
-                            );
-                            recordAdminStockEdit(
-                                'Edit ស្តុកតាមទម្រង់កែប្រែទំនិញ',
-                                products[idx],
-                                `ប្តូរស្តុកពី ${prevStock} ទៅ ${stock} ${unit} (${delta > 0 ? '+' + delta : delta})`
-                            );
-                            saveStockLogs();
+                        if (useCloud) {
+                            const minSort = products.reduce((m, p) => Math.min(m, Number(p.sortOrder) || 0), 0);
+                            newProd.sortOrder = minSort - 1;
+                            await window.cloudSyncBridge.upsertProduct(newProd, newProd.sortOrder);
                         }
-                        showToast('បានកែប្រែទំនិញរួចរាល់');
+                        products.unshift(newProd);
+                        showToast('បានបន្ថែមមុខទំនិញថ្មីរួចរាល់');
                     }
-                } else {
-                    const newProd = {
-                        id: 'prod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                        sku,
-                        unit,
-                        category,
-                        stock,
-                        name,
-                        image: finalImage
-                    };
-                    products.unshift(newProd);
-                    showToast('បានបន្ថែមមុខទំនិញថ្មីរួចរាល់');
+                } catch (err) {
+                    console.error('saveProductForm error:', err);
+                    showToast('រក្សាទុកមិនបានទេ សូមពិនិត្យអ៊ីនធឺណិត រួចព្យាយាមម្តងទៀត');
+                    return;
                 }
 
-                saveProducts();
+                if (!useCloud) saveProducts();
                 populateCategories();
                 renderProducts();
                 closeProductModal();
             });
         }
 
-        function deleteProduct(productId) {
+// --- Delete Tools: Selected / By Category / All ---
+        let deleteSelection = new Set();
+
+        function getVisibleProductsForUI() {
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
+            const selectedCategory = document.getElementById('categorySelect').value;
+            const onlySelected = document.getElementById('onlySelectedCheckbox').checked;
+            return products.filter(p => {
+                const qty = Number(cart[p.id]) || 0;
+                if (onlySelected && qty <= 0) return false;
+                if (selectedCategory !== 'ALL' && (p.category || '') !== selectedCategory) return false;
+                if (searchTerm) {
+                    const haystack = `${p.name || ''} ${p.sku || ''} ${p.category || ''}`.toLowerCase();
+                    if (!haystack.includes(searchTerm)) return false;
+                }
+                return true;
+            });
+        }
+
+        function updateDeleteSelectionUI() {
+            const n = deleteSelection.size;
+            const badge = document.getElementById('deleteSelBadge');
+            if (badge) {
+                badge.textContent = n;
+                badge.classList.toggle('hidden', n === 0);
+            }
+            const txt = document.getElementById('deleteSelCountText');
+            if (txt) txt.textContent = `បានជ្រើស ${n} មុខ`;
+        }
+
+        function toggleDeleteSelect(productId, checked) {
+            if (checked) deleteSelection.add(productId);
+            else deleteSelection.delete(productId);
+            updateDeleteSelectionUI();
+        }
+
+        function selectAllVisibleForDelete() {
+            getVisibleProductsForUI().forEach(p => deleteSelection.add(p.id));
+            updateDeleteSelectionUI();
+            renderProducts();
+        }
+
+        function clearDeleteSelection() {
+            deleteSelection.clear();
+            updateDeleteSelectionUI();
+            renderProducts();
+        }
+
+        function renderDeleteToolsModal() {
+            updateDeleteSelectionUI();
+            const allTxt = document.getElementById('deleteAllCountText');
+            if (allTxt) allTxt.textContent = `${products.length} មុខ`;
+            const input = document.getElementById('deleteAllConfirmInput');
+            if (input) input.value = '';
+
+            const sel = document.getElementById('deleteCategorySelect');
+            if (sel) {
+                const counts = {};
+                products.forEach(p => {
+                    const c = (p.category || '').trim() || 'ទូទៅ';
+                    counts[c] = (counts[c] || 0) + 1;
+                });
+                const names = Object.keys(counts);
+                sel.innerHTML = names.length === 0
+                    ? '<option value="">(មិនមានប្រភេទ)</option>'
+                    : names.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)} (${counts[c]} មុខ)</option>`).join('');
+            }
+        }
+
+        function openDeleteToolsModal() {
+            requireAdminAccess(() => {
+                renderDeleteToolsModal();
+                const modal = document.getElementById('deleteToolsModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+        }
+
+        function closeDeleteToolsModal() {
+            const modal = document.getElementById('deleteToolsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function runDeleteProducts(ids, label) {
+            const idSet = new Set(ids);
+            const n = idSet.size;
+            if (n === 0) {
+                showToast('មិនមានទំនិញត្រូវលុបទេ');
+                return;
+            }
+            const useCloud = Boolean(window.cloudSyncBridge && window.cloudSyncBridge.isReady());
+            showToast(`កំពុងលុប ${n} មុខ... សូមរង់ចាំ`);
+
+            if (useCloud) {
+                try {
+                    await window.cloudSyncBridge.deleteMany([...idSet]);
+                } catch (err) {
+                    console.error('deleteMany error:', err);
+                    showToast('លុបមិនបានទេ សូមពិនិត្យអ៊ីនធឺណិត រួចព្យាយាមម្តងទៀត');
+                    return;
+                }
+            }
+
+            products = products.filter(p => !idSet.has(p.id));
+            idSet.forEach(id => {
+                delete cart[id];
+                deleteSelection.delete(id);
+            });
+            if (!useCloud) saveProducts();
+            saveCart();
+            populateCategories();
+            renderProducts();
+            recordAdminStockEdit(`លុបទំនិញ (${label})`, null, `បានលុបទំនិញ ${n} មុខ`);
+            renderDeleteToolsModal();
+            showToast(`បានលុបទំនិញ ${n} មុខរួចរាល់`);
+        }
+
+        function deleteSelectedProducts() {
+            requireAdminAccess(() => {
+                const ids = [...deleteSelection].filter(id => products.some(p => p.id === id));
+                if (ids.length === 0) {
+                    showToast('សូមជ្រើសរើសទំនិញជាមុនសិន');
+                    return;
+                }
+                if (!confirm(`តើអ្នកប្រាកដចង់លុបទំនិញដែលបានជ្រើស ${ids.length} មុខមែនទេ?`)) return;
+                runDeleteProducts(ids, 'ដែលបានជ្រើស');
+            });
+        }
+
+        function deleteProductsByCategory() {
+            requireAdminAccess(() => {
+                const cat = document.getElementById('deleteCategorySelect').value;
+                if (!cat) return;
+                const ids = products.filter(p => ((p.category || '').trim() || 'ទូទៅ') === cat).map(p => p.id);
+                if (ids.length === 0) {
+                    showToast('មិនមានទំនិញក្នុងប្រភេទនេះទេ');
+                    return;
+                }
+                if (!confirm(`តើអ្នកប្រាកដចង់លុបប្រភេទ "${cat}" ទាំង ${ids.length} មុខមែនទេ?`)) return;
+                runDeleteProducts(ids, 'ប្រភេទ ' + cat);
+            });
+        }
+
+        function deleteAllProducts() {
+            requireAdminAccess(() => {
+                const typed = (document.getElementById('deleteAllConfirmInput').value || '').trim().toUpperCase();
+                if (typed !== 'DELETE') {
+                    showToast('សូមវាយពាក្យ DELETE ឱ្យត្រឹមត្រូវដើម្បីបញ្ជាក់');
+                    return;
+                }
+                if (products.length === 0) {
+                    showToast('មិនមានទំនិញត្រូវលុបទេ');
+                    return;
+                }
+                if (!confirm(`លុបទំនិញទាំងអស់ ${products.length} មុខ? សកម្មភាពនេះមិនអាចយកមកវិញបានទេ!`)) return;
+                runDeleteProducts(products.map(p => p.id), 'ទាំងអស់');
+            });
+        }
+
+                function deleteProduct(productId) {
             requireAdminAccess(() => {
                 const prod = products.find(p => p.id === productId);
                 if (!prod) return;
@@ -2381,7 +2991,14 @@
 
                 products = products.filter(p => p.id !== productId);
                 delete cart[productId];
-                saveProducts();
+                if (window.cloudSyncBridge && window.cloudSyncBridge.isReady()) {
+                    window.cloudSyncBridge.deleteProduct(productId).catch(err => {
+                        console.error('Cloud deleteProduct error:', err);
+                        showToast('លុបចេញពី Cloud មិនបាន សូមព្យាយាមម្តងទៀត');
+                    });
+                } else {
+                    saveProducts();
+                }
                 saveCart();
                 populateCategories();
                 renderProducts();
@@ -2447,8 +3064,17 @@
                     showToast('មិនមានទិន្នន័យត្រឹមត្រូវសម្រាប់បញ្ចូលទេ');
                     return;
                 }
+                const minSort = products.reduce((m, p) => Math.min(m, Number(p.sortOrder) || 0), 0);
+                rows.forEach((r, i) => { r.sortOrder = minSort - rows.length + i; });
                 products = [...rows, ...products];
-                saveProducts();
+                if (window.cloudSyncBridge && window.cloudSyncBridge.isReady()) {
+                    window.cloudSyncBridge.upsertMany(rows).catch(err => {
+                        console.error('Cloud bulk import error:', err);
+                        showToast('បញ្ចូលទៅ Cloud មិនបានគ្រប់មុខ សូមព្យាយាមម្តងទៀត');
+                    });
+                } else {
+                    saveProducts();
+                }
                 populateCategories();
                 renderProducts();
                 closeBulkModal();
@@ -2547,7 +3173,7 @@
 
         function submitStockAdjustment(event) {
             event.preventDefault();
-            requireAdminAccess(() => {
+            requireAdminAccess(async () => {
                 const prodId = document.getElementById('stockProductSelect').value;
                 const qty = parseInt(document.getElementById('stockQtyInput').value, 10);
                 const note = document.getElementById('stockNoteInput').value.trim();
@@ -2560,11 +3186,26 @@
                 const idx = products.findIndex(p => p.id === prodId);
                 if (idx === -1) return;
 
-                const currentStock = Number(products[idx].stock) || 0;
-                let nextStock = currentStock;
-                let appliedQty = qty;
+                const type = currentStockType;
+                const useCloud = Boolean(window.cloudSyncBridge && window.cloudSyncBridge.isReady());
+                let currentStock = Number(products[idx].stock) || 0;
+                let nextStock;
 
-                if (currentStockType === 'IN') {
+                if (useCloud) {
+                    try {
+                        const res = await window.cloudSyncBridge.adjustStock(prodId, type === 'IN' ? qty : -qty, { strictOut: type === 'OUT' });
+                        currentStock = res.before;
+                        nextStock = res.after;
+                    } catch (err) {
+                        if (err && err.message === 'INSUFFICIENT_STOCK') {
+                            showToast(`ស្តុកមិនគ្រប់គ្រាន់ទេ (ស្តុកបច្ចុប្បន្នមានតែ ${err.currentStock})`);
+                        } else {
+                            console.error('adjustStock error:', err);
+                            showToast('រក្សាទុកស្តុកមិនបានទេ សូមព្យាយាមម្តងទៀត');
+                        }
+                        return;
+                    }
+                } else if (type === 'IN') {
                     nextStock = currentStock + qty;
                 } else {
                     if (qty > currentStock) {
@@ -2574,22 +3215,24 @@
                     nextStock = currentStock - qty;
                 }
 
-                products[idx].stock = nextStock;
-                addStockLogEntry(products[idx], currentStockType, appliedQty, nextStock, note);
+                const i2 = products.findIndex(p => p.id === prodId);
+                if (i2 === -1) return;
+                products[i2].stock = nextStock;
+                addStockLogEntry(products[i2], type, qty, nextStock, note);
                 recordAdminStockEdit(
-                    currentStockType === 'IN' ? 'បញ្ចូល Stock In (+)' : 'បញ្ចេញ Stock Out (−)',
-                    products[idx],
-                    `${currentStockType === 'IN' ? '+' : '−'}${appliedQty} ${products[idx].unit || ''} (ស្តុក៖ ${currentStock} → ${nextStock})${note ? ' — ' + note : ''}`
+                    type === 'IN' ? 'បញ្ចូល Stock In (+)' : 'បញ្ចេញ Stock Out (−)',
+                    products[i2],
+                    `${type === 'IN' ? '+' : '−'}${qty} ${products[i2].unit || ''} (ស្តុក៖ ${currentStock} → ${nextStock})${note ? ' — ' + note : ''}`
                 );
 
-                saveProducts();
+                if (!useCloud) saveProducts();
                 saveStockLogs();
                 renderProducts();
                 updateSelectedProductStockHint();
                 renderStockLogsTable();
                 document.getElementById('stockQtyInput').value = '';
                 document.getElementById('stockNoteInput').value = '';
-                showToast(currentStockType === 'IN' ? `បានបញ្ចូល Stock In (+${appliedQty}) រួចរាល់` : `បានបញ្ចេញ Stock Out (−${appliedQty}) រួចរាល់`);
+                showToast(type === 'IN' ? `បានបញ្ចូល Stock In (+${qty}) រួចរាល់` : `បានបញ្ចេញ Stock Out (−${qty}) រួចរាល់`);
             });
         }
 
